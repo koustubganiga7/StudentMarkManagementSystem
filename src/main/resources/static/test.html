@@ -1,0 +1,394 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Marks Management System</title>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 25px;
+            background: #eef3f9;
+            color: #263445;
+        }
+
+        header {
+            background: #17365d;
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+            margin: -25px -25px 30px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        header p {
+            margin: 8px 0 0;
+            color: #dce8f5;
+        }
+
+        section {
+            background: white;
+            max-width: 850px;
+            margin: 22px auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            border: 1px solid #e0e8f0;
+        }
+
+        h2 {
+            color: #17365d;
+            font-size: 20px;
+            border-left: 4px solid #3182ce;
+            padding-left: 12px;
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-top: 12px;
+            color: #334155;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 7px 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 14px;
+            background: #f9fbfd;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #3182ce;
+            background: white;
+            box-shadow: 0 0 4px rgba(49,130,206,0.3);
+        }
+
+        button {
+            background: #2878b5;
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 12px;
+        }
+
+        button:hover {
+            background: #17365d;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+        }
+
+        .delete-btn:hover {
+            background: #b02a37;
+        }
+
+        pre {
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 15px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
+            color: #334155;
+            line-height: 1.5;
+            min-height: 25px;
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            padding: 20px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            header {
+                margin: -12px -12px 20px;
+            }
+
+            header h1 {
+                font-size: 22px;
+            }
+
+            section {
+                padding: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Student Marks Management System</h1>
+    <p>Manage Student Records and Academic Performance</p>
+</header>
+
+<!-- ADD STUDENT -->
+<section>
+    <h2>Add Student Marks</h2>
+
+    <label>Student Name</label>
+    <input type="text" id="studentName" placeholder="Enter student name">
+
+    <label>Subject</label>
+    <input type="text" id="subject" placeholder="Enter subject">
+
+    <label>Marks</label>
+    <input type="number" id="marks" placeholder="Enter marks" min="0" max="100">
+
+    <label>Exam Date</label>
+    <input type="date" id="examDate">
+
+    <button onclick="addStudent()">Add Student</button>
+
+    <pre id="addResult">Result will appear here...</pre>
+</section>
+
+<!-- VIEW ALL STUDENTS -->
+<section>
+    <h2>View All Students</h2>
+
+    <button onclick="viewStudents()">View All Records</button>
+
+    <pre id="viewResult">Student records will appear here...</pre>
+</section>
+
+<!-- SEARCH STUDENT -->
+<section>
+    <h2>Search Student</h2>
+
+    <label>Student ID</label>
+    <input type="number" id="searchId" placeholder="Enter student ID">
+
+    <button onclick="searchStudent()">Search</button>
+
+    <pre id="searchResult">Search result will appear here...</pre>
+</section>
+
+<!-- UPDATE STUDENT -->
+<section>
+    <h2>Update Student Marks</h2>
+
+    <label>Student ID</label>
+    <input type="number" id="updateId" placeholder="Enter student ID">
+
+    <label>Student Name</label>
+    <input type="text" id="updateName" placeholder="Enter student name">
+
+    <label>Subject</label>
+    <input type="text" id="updateSubject" placeholder="Enter subject">
+
+    <label>Marks</label>
+    <input type="number" id="updateMarks" placeholder="Enter marks" min="0" max="100">
+
+    <label>Exam Date</label>
+    <input type="date" id="updateDate">
+
+    <button onclick="updateStudent()">Update Marks</button>
+
+    <pre id="updateResult">Update result will appear here...</pre>
+</section>
+
+<!-- DELETE STUDENT -->
+<section>
+    <h2>Delete Student</h2>
+
+    <label>Student ID</label>
+    <input type="number" id="deleteId" placeholder="Enter student ID">
+
+    <button class="delete-btn" onclick="deleteStudent()">Delete Student</button>
+
+    <pre id="deleteResult">Delete result will appear here...</pre>
+</section>
+
+<footer>
+    Student Marks Management System | Spring Boot + MySQL
+</footer>
+
+<script>
+
+const API = "/api/v1/marks";
+
+// ADD STUDENT
+async function addStudent() {
+
+    const data = {
+        studentName: document.getElementById("studentName").value,
+        subject: document.getElementById("subject").value,
+        marks: Number(document.getElementById("marks").value),
+        examDate: document.getElementById("examDate").value
+    };
+
+    try {
+        const response = await fetch(API, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        document.getElementById("addResult").textContent =
+            "Status: " + response.status + "\n" +
+            JSON.stringify(result, null, 2);
+
+        if (response.ok) {
+            viewStudents();
+        }
+
+    } catch (error) {
+        document.getElementById("addResult").textContent = error.message;
+    }
+}
+
+// VIEW ALL STUDENTS
+async function viewStudents() {
+
+    try {
+        const response = await fetch(API);
+        const result = await response.json();
+
+        document.getElementById("viewResult").textContent =
+            "Status: " + response.status + "\n" +
+            JSON.stringify(result, null, 2);
+
+    } catch (error) {
+        document.getElementById("viewResult").textContent = error.message;
+    }
+}
+
+// SEARCH STUDENT
+async function searchStudent() {
+
+    const id = document.getElementById("searchId").value;
+
+    if (!id) {
+        alert("Please enter Student ID");
+        return;
+    }
+
+    try {
+        const response = await fetch(API + "/" + id);
+        const result = await response.json();
+
+        document.getElementById("searchResult").textContent =
+            "Status: " + response.status + "\n" +
+            JSON.stringify(result, null, 2);
+
+    } catch (error) {
+        document.getElementById("searchResult").textContent = error.message;
+    }
+}
+
+// UPDATE STUDENT
+async function updateStudent() {
+
+    const id = document.getElementById("updateId").value;
+
+    if (!id) {
+        alert("Please enter Student ID");
+        return;
+    }
+
+    const data = {
+        studentName: document.getElementById("updateName").value,
+        subject: document.getElementById("updateSubject").value,
+        marks: Number(document.getElementById("updateMarks").value),
+        examDate: document.getElementById("updateDate").value
+    };
+
+    try {
+        const response = await fetch(API + "/" + id, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        document.getElementById("updateResult").textContent =
+            "Status: " + response.status + "\n" +
+            JSON.stringify(result, null, 2);
+
+        if (response.ok) {
+            viewStudents();
+        }
+
+    } catch (error) {
+        document.getElementById("updateResult").textContent = error.message;
+    }
+}
+
+// DELETE STUDENT
+async function deleteStudent() {
+
+    const id = document.getElementById("deleteId").value;
+
+    if (!id) {
+        alert("Please enter Student ID");
+        return;
+    }
+
+    if (!confirm("Are you sure you want to delete this student?")) {
+        return;
+    }
+
+    try {
+        const response = await fetch(API + "/" + id, {
+            method: "DELETE"
+        });
+
+        if (response.ok) {
+            document.getElementById("deleteResult").textContent =
+                "Student deleted successfully!";
+
+            viewStudents();
+        } else {
+            const result = await response.json();
+
+            document.getElementById("deleteResult").textContent =
+                "Status: " + response.status + "\n" +
+                JSON.stringify(result, null, 2);
+        }
+
+    } catch (error) {
+        document.getElementById("deleteResult").textContent = error.message;
+    }
+}
+
+</script>
+
+</body>
+</html>

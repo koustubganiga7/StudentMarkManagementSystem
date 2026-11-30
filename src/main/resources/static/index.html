@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Marks Management System</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #eef3f9;
+        color: #333;
+    }
+
+    header {
+        background: #17365d;
+        color: white;
+        text-align: center;
+        padding: 25px;
+    }
+
+    header h1 {
+        margin: 0;
+    }
+
+    header p {
+        margin-bottom: 0;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: 25px auto;
+        padding: 15px;
+    }
+
+    section {
+        background: white;
+        padding: 22px;
+        margin-bottom: 20px;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    }
+
+    h2 {
+        color: #17365d;
+        margin-top: 0;
+    }
+
+    input {
+        width: 100%;
+        padding: 12px;
+        margin: 8px 0;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 15px;
+    }
+
+    button {
+        background: #17365d;
+        color: white;
+        padding: 11px 18px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        margin-top: 8px;
+    }
+
+    button:hover {
+        background: #24578a;
+    }
+
+    .delete-btn {
+        background: #dc3545;
+    }
+
+    .delete-btn:hover {
+        background: #b52a37;
+    }
+
+    pre {
+        background: #f4f6f8;
+        padding: 15px;
+        border-radius: 8px;
+        overflow-x: auto;
+        white-space: pre-wrap;
+        word-break: break-word;
+    }
+
+    .message {
+        margin-top: 10px;
+        font-weight: bold;
+    }
+
+    footer {
+        text-align: center;
+        padding: 20px;
+        color: #666;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Student Marks Management System</h1>
+    <p>Manage student marks using Spring Boot and MySQL</p>
+</header>
+
+<div class="container">
+
+    <!-- ADD STUDENT -->
+    <section>
+        <h2>Add Student Marks</h2>
+
+        <input type="text" id="studentName" placeholder="Student Name">
+        <input type="text" id="subject" placeholder="Subject">
+        <input type="number" id="marks" placeholder="Marks (0-100)">
+        <input type="date" id="examDate">
+
+        <button onclick="addStudent()">Add Student</button>
+        <pre id="addResult"></pre>
+    </section>
+
+    <!-- VIEW STUDENTS -->
+    <section>
+        <h2>View All Students</h2>
+
+        <button onclick="viewStudents()">View Students</button>
+        <pre id="viewResult"></pre>
+    </section>
+
+    <!-- SEARCH -->
+    <section>
+        <h2>Search Student by ID</h2>
+
+        <input type="number" id="searchId" placeholder="Enter Student ID">
+        <button onclick="searchStudent()">Search Student</button>
+        <pre id="searchResult"></pre>
+    </section>
+
+    <!-- UPDATE -->
+    <section>
+        <h2>Update Student Marks</h2>
+
+        <input type="number" id="updateId" placeholder="Student ID">
+        <input type="text" id="updateName" placeholder="Student Name">
+        <input type="text" id="updateSubject" placeholder="Subject">
+        <input type="number" id="updateMarks" placeholder="Marks (0-100)">
+        <input type="date" id="updateDate">
+
+        <button onclick="updateStudent()">Update Student</button>
+        <pre id="updateResult"></pre>
+    </section>
+
+    <!-- DELETE -->
+    <section>
+        <h2>Delete Student</h2>
+
+        <input type="number" id="deleteId" placeholder="Student ID">
+        <button class="delete-btn" onclick="deleteStudent()">Delete Student</button>
+        <pre id="deleteResult"></pre>
+    </section>
+
+</div>
+
+<footer>
+    Student Marks Management System | Spring Boot | MySQL
+</footer>
+
+<script>
+
+const API = "/api/v1/marks";
+
+// ADD STUDENT
+async function addStudent() {
+
+    const data = {
+        studentName: document.getElementById("studentName").value,
+        subject: document.getElementById("subject").value,
+        marks: Number(document.getElementById("marks").value),
+        examDate: document.getElementById("examDate").value
+    };
+
+    try {
+        const response = await fetch(API, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        document.getElementById("addResult").textContent =
+            JSON.stringify(result, null, 2);
+
+    } catch (error) {
+        document.getElementById("addResult").textContent =
+            "Error: " + error.message;
+    }
+}
+
+// VIEW ALL STUDENTS
+async function viewStudents() {
+
+    try {
+        const response = await fetch(API);
+        const result = await response.json();
+
+        document.getElementById("viewResult").textContent =
+            JSON.stringify(result, null, 2);
+
+    } catch (error) {
+        document.getElementById("viewResult").textContent =
+            "Error: " + error.message;
+    }
+}
+
+// SEARCH STUDENT
+async function searchStudent() {
+
+    const id = document.getElementById("searchId").value;
+
+    try {
+        const response = await fetch(API + "/" + id);
+
+        const result = await response.json();
+
+        document.getElementById("searchResult").textContent =
+            JSON.stringify(result, null, 2);
+
+    } catch (error) {
+        document.getElementById("searchResult").textContent =
+            "Error: " + error.message;
+    }
+}
+
+// UPDATE STUDENT
+async function updateStudent() {
+
+    const id = document.getElementById("updateId").value;
+
+    const data = {
+        studentName: document.getElementById("updateName").value,
+        subject: document.getElementById("updateSubject").value,
+        marks: Number(document.getElementById("updateMarks").value),
+        examDate: document.getElementById("updateDate").value
+    };
+
+    try {
+        const response = await fetch(API + "/" + id, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.text();
+
+        document.getElementById("updateResult").textContent =
+            result || "Update request completed. HTTP " + response.status;
+
+    } catch (error) {
+        document.getElementById("updateResult").textContent =
+            "Error: " + error.message;
+    }
+}
+
+// DELETE STUDENT
+async function deleteStudent() {
+
+    const id = document.getElementById("deleteId").value;
+
+    try {
+        const response = await fetch(API + "/" + id, {
+            method: "DELETE"
+        });
+
+        const result = await response.text();
+
+        document.getElementById("deleteResult").textContent =
+            result || "Delete request completed. HTTP " + response.status;
+
+    } catch (error) {
+        document.getElementById("deleteResult").textContent =
+            "Error: " + error.message;
+    }
+}
+
+</script>
+
+</body>
+</html>
