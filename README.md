@@ -242,14 +242,24 @@ Screenshot
 --------------------------------------------------------------------------------------------
 
 
-output:
+##output 1:
 
-https://github.com/user-attachments/assets/b52094f5-6121-4c3a-bf65-650297f9abf8
+<img width="1916" height="796" alt="add student" src="https://github.com/user-attachments/assets/65a559ca-8271-4337-8ac3-3233402b0ca0" />
 
-output:
 
-https://github.com/user-attachments/assets/c82ab7e6-5764-45ee-bed7-3a226cb54b7a
+##output 2:
 
-output: 
+<img width="1607" height="961" alt="delete student" src="https://github.com/user-attachments/assets/f5a2f40b-cff5-48b9-a3a6-4e59eb573ad7" />
 
-https://github.com/user-attachments/assets/2594d591-346b-4af6-8a19-b0f7732f1c2f
+
+ ##output 3:
+
+<img width="1647" height="432" alt="search student" src="https://github.com/user-attachments/assets/84d2958b-fde3-47e5-9669-5a5c204579b7" />
+
+##output 4:
+
+<img width="1552" height="610" alt="update student" src="https://github.com/user-attachments/assets/b957fa70-65d9-4517-a55c-7d2fa7242c27" />
+
+##output 5:
+
+<img width="1372" height="961" alt="view student" src="https://github.com/user-attachments/assets/cab29604-71eb-4fa9-8511-53fb56f3b914" />
